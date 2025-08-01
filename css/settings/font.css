@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "Poppins";
+    src: local("Poppins"), url(/assets/fonts/poppins/Poppins-Regular.woff) format("woff"),
+    url(/assets/fonts/poppins/Poppins-Light.woff) format("woff"),
+    url(/assets/fonts/poppins/Poppins-Medium.woff) format("woff"),
+    url(/assets/fonts/poppins/Poppins-SemiBold.woff) format("woff"),
+    url(/assets/fonts/poppins/Poppins-Thin.woff) format("woff"),
+}

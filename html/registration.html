@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quick and convenient replenishment of the wallet, 
+     manage all your funds from from one simple dashboard, connect your e commerce store to global markets">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/icons/favicon/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/images/icons/favicon/apple-touch-icon.png">
+    
+    <!-- Social meta -->
+    <meta property="og:title" content="Dailypaymarket">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailypaymarket.com">
+    <meta property="og:image" content="">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="">
+    <meta name="twitter:creator" content="">
+    <meta name="twitter:title" content="Dailypaymarket">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/css/settings/font.css" as="style">
+    <link rel="stylesheet" href="/css/settings/font.css">
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/assets/images/icons/logo_icon.svg" as="image">
+
+    <link href="/css/settings/tailwind/output-tailwind.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/fonts/line_awesome/line-awesome.css">
+    
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: white;
+        }
+    </style>
+    <title> Dailypaymarket | Registration </title>
+</head>
+<body>
+    <div class="container h-dvh grid grid-rows-[1fr_auto] m-auto">
+        <div class="w-full h-full grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] justify-center gap-7 p-7 m-auto">
+            <div class="flex flex-col">
+                <img class="w-3xs h-auto" src="/assets/images/icons/logo.svg" alt="Dailypaymarket">
+                <form id="registrationForm" class="w-auto h-full flex flex-col justify-center gap-7 p-7 m-auto">
+                    <h1 class="text-4xl text-[#2D2D2D] font-semibold"> Registration </h1>
+
+                    <section class="flex flex-col justify-center gap-5">
+                        <input type="text" required class="w-full p-2 font-normal border-2 border-[#DDDDDD] rounded-xl transition-all ease-in
+                        focus:outline-none focus:border-[#6A6A6A]" placeholder="Your name">
+                        <input type="text" required class="w-full p-2 font-normal border-2 border-[#DDDDDD] rounded-xl transition-all ease-in
+                        focus:outline-none focus:border-[#6A6A6A]" placeholder="Your surname">
+                        <input type="email" required class="w-full p-2 font-normal border-2 border-[#DDDDDD] rounded-xl transition-all ease-in
+                        focus:outline-none focus:border-[#6A6A6A]" placeholder="Email" autocomplete="new-email" >
+                        <div class="w-full flex p-2 font-normal border-2 border-[#DDDDDD] rounded-xl transition-all ease-in">
+                            <input id="password_input" class="w-full focus:outline-none focus:border-[#6A6A6A]" placeholder="Password" name="password_input" type="password" autocomplete="new-password">
+                            <button id="toggle_button" class="outline-none cursor-pointer">
+                                <img id="password-input_icon" src="/assets/images/icons/registration-icons/eye-opened.svg" alt="password visibility">
+                            </button>
+                        </div>
+                    </section>
+                    
+                    <section class="flex flex-col">
+                        <span class="text-[#0066FF]"> I Agree with </span>
+                        <label class="inline-flex items-center gap-2 text-[#6A6A6A] text-base font-normal">
+                            <div class="relative flex items-center cursor-pointer">
+                                <input type="checkbox" class="peer h-5 w-5 cursor-pointer transition-all appearance-none rounded border border-slate-300 checked:bg-[#73ABFF] checked:border-[#73ABFF]" id="agreeCheck" />
+                                <span class="absolute text-white opacity-0 border-[#73ABFF] peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    <i class="las la-check"></i>
+                                </span>
+                            </div>
+                            Teams of service, Privacy policy, AML & KYC Policy.
+                        </label>
+                    </section>
+
+                    <section class="flex justify-end items-center gap-5">
+                        <a href="/html/authorization.html" class="text-[#0066FF] hover:text-[#004fc6] text-sm font-normal underline transition-colors"> Already registered? </a>
+                        <button id="registerButton" class="text-white text-base bg-[#0066FF] transition hover:bg-[#005fee] border-none p-[12px_60px] border-3 border-gray-200 rounded-2xl ransition-colors cursor-pointer"> 
+                            Register
+                        </button> 
+                    </section>
+                </form>
+            </div>
+            <div class="w-fit h-full xl:flex xl:items-center hidden m-auto">
+                <div class="m-auto w-[35vw] h-full flex flex-col items-center justify-evenly gap-5 p-7 bg-[#005DE0] rounded-3xl">
+                    <img id="registration_image" src="/assets/images/svg-images/registration/money.svg" alt="Money img">
+                    <h3 id="registration_description" class="text-white text-4xl font-semibold text-center"> Quick and convenient <br> replenishment of the wallet </h1>
+                    <div class="flex justify-center gap-3">
+                        <div data-id="money" class="w-4 h-4 rounded-full bg-white cursor-pointer transition"
+                        onclick="switchContent(this)"></div>
+                        <div data-id="dashboard" class="w-4 h-4 rounded-full bg-[#50AEF8] cursor-pointer transition"
+                        onclick="switchContent(this)"></div>
+                        <div data-id="two-people" class="w-4 h-4 rounded-full bg-[#50AEF8] cursor-pointer transition"
+                        onclick="switchContent(this)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="w-full flex flex-col h-auto md:flex-row md:h-[56px] md:justify-between p-4 gap-2 md:gap-0 bg-white border-t border-gray-100">
+    <section class="text-center text-sm text-gray-700 flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Terms of service </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Privacy policy </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Contact us </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> ALM & KYC Policy </a>
+    </section>
+    <span class="text-center text-gray-500 text-sm"> © 2024 dailymarketpay.com. All rights reserved. </span>
+</footer>
+    </div>
+
+    <script src="/script.js" defer></script>
+</body>
+</html>

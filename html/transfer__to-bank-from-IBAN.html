@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dailypaymarket - Bank Transfer Deposits.">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/icons/favicon/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/images/icons/favicon/apple-touch-icon.png">
+    
+    <!-- Social meta -->
+    <meta property="og:title" content="Dailypaymarket | Bank Transfer Deposits">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailypaymarket.com/bank-transfer-deposits">
+    <meta property="og:image" content="">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="">
+    <meta name="twitter:creator" content="">
+    <meta name="twitter:title" content="Dailypaymarket | Bank Transfer Deposits">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/css/settings/font.css" as="style">
+    <link rel="stylesheet" href="/css/settings/font.css">
+    <link rel="preload" href="/assets/images/icons/logo.svg" as="image">
+    <link rel="preload" href="/assets/fonts/line_awesome/line-awesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    
+    <link href="/css/settings/tailwind/output-tailwind.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f3f3f3;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+
+        .section-grid {
+            margin: auto;
+            width: 97%;
+            border-radius: 16px;
+            border: 1px solid #F5F7FB;
+            background-color: white;
+            overflow: hidden;
+        }
+        
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 16px;
+            border: 1px solid #F5F7FB;
+            background-color: white;
+        }
+
+        .table-responsive table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+
+        .table-striped tbody tr:nth-child(odd) { 
+            background: #fff; 
+        }
+
+        .table-striped tbody tr:nth-child(even) { 
+            background: #F5F7FB; 
+        }
+
+        table thead th {
+            background-color: #F5F7FB;
+        }
+
+        .request-success,
+        .request-expired,
+        .request-mistake {
+            display: inline-block;
+            min-width: 126px;
+            text-align: center;
+            color: #09B96D;
+            font-weight: 500;
+            background-color: #D7F4E7;
+            border-radius: 16px;
+            padding: 0.4rem;
+        }
+
+        .request-expired {
+            color: #1A76FF;
+            background-color: #DAE9FF;
+        }
+
+        .request-mistake {
+            color: #FE4A23;
+            background-color: #FFE2DC;
+        }
+        @media (min-width: 1024px) {
+            .app-container {
+                display: grid;
+                grid-template-columns: auto 1fr;
+            }
+        }
+    </style>
+
+    <title> Dailypaymarket | To Bank (from IBAN) </title>
+</head>
+<body>
+    <div class="app-container">
+        <!-- mobile header -->
+        <header class="flex lg:hidden justify-between items-center p-5">
+    <img src="/assets/images/icons/logo.svg" alt="Dailypaymarket" width="200" height="40" loading="lazy">
+    <button id="openMenuButton" class="block lg:hidden text-2xl rounded-md transition-colors cursor-pointer p-2">
+        <i class="las la-bars"></i>
+    </button>
+</header>
+
+        <!-- sidebar -->
+        <div id="navigationMenu" class="relative">
+    <aside id="navigationMenu" class="wrapper-sidebar active w-fit h-screen hidden lg:flex flex-col gap-4 justify-between bg-white text-lg scrollbar-hidden pb-3 transition-all duration-300 ease-out">
+    <section class="flex justify-center items-center relative h-20 px-6">
+        <a href="/html/balance.html" class="absolute top-6">
+            <img id="logo" src="/assets/images/icons/logo.svg" alt="Dailypaymarket" class="logo-full w-[200px] transition-opacity duration-200" width="250">
+        </a> 
+        <img id="logo_icon" src="/assets/images/icons/logo_icon.svg" alt="Dailypaymarket" class="logo-icon w-10 transition-opacity duration-200" width="40">
+        <button id="closeMenuButton" class="cursor-pointer absolute right-6 lg:hidden text-2xl text-gray-500 hover:text-gray-700">
+            <i class="las la-times"></i>
+        </button>
+    </section>
+    
+    <nav class="group flex flex-col gap-1 flex-grow pl-6">
+        <a href="/html/balance.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/home.svg" alt="Dashboard" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Dashboard </span>
+        </a>
+        <a href="/html/history.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/history.svg" alt="History" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> History </span>
+        </a>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer active-menu-item"
+            data-toggle-section="add" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/add.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Add </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="add" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/crypto_add_pay-to-card.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Add Crypto </a>
+                <a href="/html/add_bank-transfer-deposits.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Add Fiat </a>
+            </section>
+        </section>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="transfer" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/transfer.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Transfer </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="transfer" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/transfer__to-bank-from-IBAN.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Bank (from IBAN) </a>
+                <a href="/html/transfer__to-bank-from-wallet.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Bank (from Wallet) </a>
+                <a href="/html/transfer__to-card.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Card </a>
+                <a href="/html/transfer__to-daily-market-user.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Daily Market User </a>
+                <a href="/html/transfer__between-personal-accounts.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Between Personal Accounts </a>
+                <a href="/html/transfer__between-parther-accounts.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Between Partner Accounts </a>
+            </section>
+        </section>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="convert" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/convert.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Convert </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="convert" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/convert__instant.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Instant </a>
+                <a href="/html/convert__auto-convert.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Auto Convert </a>
+            </section>
+        </section>
+        <a href="/html/wallets.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/save-wallets.svg" alt="Wallets" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Wallets </span>
+        </a>
+        <a href="/html/referrals.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/referrals.svg" alt="Referrals" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Referrals </span>
+        </a>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="corporate" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/convert.svg" alt="Add" width="24" height="24" 
+                    class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Corporate </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="corporate" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/corporate__tokens-api.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200">API</a>
+                <a href="/html/corporate__payment-links.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200">Payment Links</a>
+            </section>
+        </section>
+        <a href="/html/pay-in-store.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/pay-in-store.svg" alt="Pay in Store" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Pay in Store </span>
+        </a>
+        <a href="/html/cards.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/cards.svg" alt="Cards" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Cards </span>
+        </a>
+    </nav>
+
+    <section class="user-profile relative">
+        <button class="w-full flex flex-row items-center gap-3 rounded-lg p-3 hover:bg-gray-50 transition-colors duration-200 cursor-pointer">
+            <picture class="w-[48px] min-w-[48px] h-[48px] flex items-center rounded-full overflow-hidden">
+                <img class="object-cover" src="/assets/images/icons/User.svg" alt="user profile">
+            </picture>
+            <section class="sidebar-text flex flex-col items-start overflow-hidden">
+                <h3 class="text-[#2D2D2D] font-semibold text-lg truncate"> William Bush </h3>
+                <p class="text-sm text-gray-500 truncate"> warojaleutra-4753@yopmail.com </p>
+            </section>
+        </button>
+        <nav class="user-profile__list absolute bottom-3 md:left-22 lg:left-18 z-20 flex flex-col gap-4 opacity-0 pointer-events-none shadow-md rounded-lg p-4 transition-opacity bg-white">
+            <section class="w-full flex flex-row gap-3 rounded-lg p-3">
+                <picture class="w-[48px] min-w-[48px] h-[48px] flex items-center rounded-full overflow-hidden">
+                    <img class="object-cover" src="/assets/images/icons/User.svg" alt="user profile">
+                </picture>
+                <section class="sidebar-text overflow-hidden">
+                    <h3 class="text-[#2D2D2D] font-semibold text-lg truncate"> William Bush </h3>
+                    <p class="text-sm text-gray-500 truncate"> warojaleutra-4753@yopmail.com </p>
+                </section>
+            </section>
+            <hr class="border-[#F5F7FB]">
+            <a href="/html/settings.html" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/settings.svg" alt="settings">
+                Settings
+            </a>
+            <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/link-sumsub.svg" alt="settings">
+                Link Sumsub
+            </a>
+            <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/delete.svg" alt="settings">
+                Delete account
+            </a>
+            <hr class="border-[#F5F7FB]"> 
+            <a href="#" class="log-out flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#FFE2DC] hover:text-red-500 transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/log-out.svg" alt="settings">
+                Log Out
+            </a>
+        </nav>
+    </section>
+</aside>
+</div>
+
+        <div class="main-content flex flex-col">
+            <main class="flex flex-col flex-1 gap-8 p-4 lg:p-8">
+                <header class="relative flex flex-col gap-4">
+                    <h1 class="text-3xl text-[#2D2D2D] font-semibold"> Transfer </h1>
+                    <span class="text-base text-[#8C8C8C] font-normal"> Transfer /  <span class="text-base text-[#2D2D2D] font-normal"> To Bank (from IBAN) </span></span>
+                    <button id="openModalButton" class="min-w-[48px] h-[48px] absolute top-0 right-0 px-4 py-3 md:px-6 bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                        <span class="hidden md:inline"> Create request <i class="las la-plus"></i> </span>
+                        <span class="md:hidden"> + </span>
+                    </button>
+                </header>
+                <div class="grid grid-rows-[auto_1fr] gap-4 p-4 bg-white rounded-xl shadow-sm mb-8">
+                    <header class="flex items-center justify-between p-2 border-b border-gray-100">
+                        <h2 class="text-[#2D2D2D] text-lg lg:text-2xl font-medium"> Fiat withdrawal BANK requests <span class="text-lg lg:text-2xl font-medium text-[#DDDDDD]"> (3) </span> </h2>
+                        <button class="min-w-[146px] text-[#0066FF] text-base hidden lg:flex justify-center gap-2 transition border border-[#0066FF] hover:text-[#005CE6] hover:border-[#005CE6] p-3 rounded-xl cursor-pointer"> 
+                            Export 
+                            <img src="/assets/images/icons/filters-icons/export.svg" alt="export">
+                        </button>
+                    </header>
+
+                    <div class="table-responsive scrollbar-hidden">
+                        <table class="section-grid table-striped w-full">
+                            <thead>
+                                <tr>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Currency </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Amount </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Created & <br> Updated </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Requisites </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Comment </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-left align-middle"> Status </th>
+                                    <th class="text-lg text-[#2D2D2D] font-medium p-4 px-6 text-center align-middle"> Download </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="align-middle">
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> USDT-TRC20 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 1.000 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        22.01.2025 <br> 
+                                        25.01.2025
+                                    </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 23.01.2025 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> Comment </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        <span class="request-mistake"> Mistake </span>
+                                    </td>
+                                    <td class="p-4 px-6 align-middle text-center">
+                                        <button class="inline-flex items-center justify-center w-full h-full cursor-pointer">
+                                            <img src="/assets/images/icons/filters-icons/export.svg" alt="export" class="mx-auto block w-5 h-5">
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="align-middle">
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> PLN </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 1.000 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        22.01.2025 <br> 
+                                        25.01.2025
+                                    </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 01.03.2024 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> Comment </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        <span class="request-expired">Expired</span>
+                                    </td>
+                                    <td class="p-4 px-6 align-middle text-center">
+                                        <button class="inline-flex items-center justify-center w-full h-full cursor-pointer">
+                                            <img src="/assets/images/icons/filters-icons/export.svg" alt="export" class="mx-auto block w-5 h-5">
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="align-middle">
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> USD </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 1.000 </td>
+                                    <td class="textbase text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        22.01.2025 <br> 
+                                        25.01.2025
+                                    </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> 04.03.2024 </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle"> Comment </td>
+                                    <td class="text-base text-[#2D2D2D] font-normal p-4 px-6 align-middle">
+                                        <span class="request-success"> Success </span>
+                                    </td>
+                                    <td class="p-4 px-6 align-middle text-center">
+                                        <button class="inline-flex items-center justify-center w-full h-ful cursor-pointer">
+                                            <img src="/assets/images/icons/filters-icons/export.svg" alt="export" class="mx-auto block w-5 h-5">
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <footer class="flex items-center justify-center lg:justify-between">
+                        <span class="hidden lg:block text-base text-[#6A6A6A] font-normal"> Showing 1 to 4 of entries </span>
+                        <nav class="flex items-center">
+                            <button class="text-2xl p-2 rounded-full hover:bg-gray-100 transition-colors">
+                                <i class="las la-angle-left text-gray-600"></i>
+                            </button>
+                        
+                            <a href="#" class="text-sm px-3 py-1 rounded-md hover:bg-gray-100"> 1 </a>
+                            <a href="#" class="text-sm px-3 py-1 rounded-md bg-blue-600 text-white font-medium"> 2 </a>
+                            <span class="text-sm px-2 cursor-pointer"> ... </span>
+                            <a href="#" class="text-sm px-3 py-1 rounded-md"> 10 </a>
+                        
+                            <button class="text-2xl p-2 rounded-full hover:bg-gray-100 transition-colors">
+                                <i class="las la-angle-right text-gray-600"></i>
+                            </button>
+                        </nav>
+                    </footer>
+            </main>
+            <footer class="w-full flex flex-col h-auto md:flex-row md:h-[56px] md:justify-between p-4 gap-2 md:gap-0 bg-white border-t border-gray-100">
+    <section class="text-center text-sm text-gray-700 flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Terms of service </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Privacy policy </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Contact us </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> ALM & KYC Policy </a>
+    </section>
+    <span class="text-center text-gray-500 text-sm"> © 2024 dailymarketpay.com. All rights reserved. </span>
+</footer>
+        </div>
+        <div id="createRequestModal" class="hidden fixed w-full h-dvh bg-[#2D2D2DBF] z-1000 flex items-center justify-center text-[#6A6A6A] leading-[130%]">
+            <div class="bg-white rounded-[16px] w-[95%] min-w-fit max-w-md px-6 py-8">
+                <section class="mb-8 flex items-center justify-between">
+                    <h2 class="text-[32px] text-[#2D2D2D] font-semibold"> Create request </h2>
+                    <button id="closeModalButton" class="cursor-pointer text-2xl text-gray-500 hover:text-gray-700">
+                        <i class="las la-times"></i>
+                    </button>
+                </section>
+      
+                <form class="max-h-[80vh] overflow-auto beautiful-scrollbar">
+                    <input type="number" placeholder="0.00" class="w-full px-4 py-[13px] border border-[#DDDDDD] rounded-[8px] pr-[72px] outline-[#0066FF]" />
+                    <div class="relative mb-4">
+                        <div class="absolute right-3 top-[-23px] transform -translate-y-1/2 flex gap-3"
+                        onclick="openDropdownMenu(this)">
+                            <div class="flex items-center gap-3">
+                                <section class=" w-full flex gap-3 relative">
+                                    <div class="flex items-center justify-end gap-2 cursor-pointer select-none w-full">
+                                        <img height="20" width="20" src="/assets/images/icons/create-request/countries/CHF.svg" alt="CHF" class="w-5 h-5" />
+                                        <span class="text-[#2D2D2D] text-lg"> CHF </span>
+                                        <i class="las la-angle-down"></i>
+                                    </div>
+                                
+                                    <div class="dropdownList absolute w-[350px] lg:w-[400px] top-full mt-4 right-[-10px] bg-white border border-[#DDDDDD] rounded-[8px] shadow-lg z-10 hidden">
+                                        <section class="max-h-60 overflow-y-auto">
+                                            <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <img src="/assets/images/icons/create-request/countries/CHF.svg" alt="CHF" class="w-5 h-5 mr-2" />
+                                                <span> CHF </span>
+                                            </div>
+                                            <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <img src="/assets/images/icons/create-request/countries/EUR.svg" alt="EUR" class="w-5 h-5 mr-2" />
+                                                <span> EUR </span>
+                                            </div>
+                                            <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <img src="/assets/images/icons/create-request/countries/CZK.svg" alt="CZK" class="w-5 h-5 mr-2" />
+                                                <span> CZK </span>
+                                            </div>
+                                            <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <img src="/assets/images/icons/create-request/countries/GBR.svg" alt="GBP" class="w-5 h-5 mr-2" />
+                                                <span> GBP </span>
+                                            </div>
+                                            <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <img src="/assets/images/icons/create-request/countries/KZT.svg" alt="KZT" class="w-5 h-5 mr-2" />
+                                                <span> KZT </span>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-y-4">
+                        <input type="text" placeholder="IBAN"
+                            class="w-full px-4 py-[13px] border border-[#DDDDDD] rounded-[8px] text-[#6A6A6A] outline-[#0066FF]"
+                        />
+                        <section class="hint flex flex-col gap-2 mb-4">
+                            <span class="font-normal text-lg text-[#2D2D2D] mb-2"> Fees: </span>
+                            <span class="text-[20px]"> Please select currency first </span>
+                        </section>
+
+                        <section class="flex flex-col gap-3"> 
+                            <div class="relative">
+                                <input type="text" disabled class="w-full px-4 py-[13px] border border-[#DDDDDD] rounded-[8px] pr-[72px] z-30 outline-[#0066FF]" />
+                                <div class="w-full absolute left-2 z-30 top-1/2 transform -translate-y-1/2 flex gap-3"
+                                onclick="openDropdownMenu(this)">
+                                    <div class="w-full h-full flex z-30 items-center gap-3">
+                                        <section class="w-full flex z-30 gap-3 relative">
+                                            <div class="relative flex z-30 items-center gap-2 z-30 cursor-pointer select-none w-full">
+                                                <span class="text-[#2D2D2D] text-lg"> Wallet </span>
+                                                <i class="absolute right-4 las la-angle-down"></i>
+                                            </div>
+                                        
+                                            <div class="dropdownList absolute w-full top-full mt-4 right-1 bg-white border border-[#DDDDDD] rounded-[8px] shadow-lg z-40 hidden">
+                                                <section class="max-h-60 overflow-y-auto bg-white-500">
+                                                    <div class="flex items-center px-4 py-2 z-40 hover:bg-gray-100 cursor-pointer">
+                                                        <span>  </span>
+                                                    </div>
+                                                    <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                        <span>   </span>
+                                                    </div>
+                                                    <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                        <span>  </span>
+                                                    </div>
+                                                    <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                        <span>  </span>
+                                                    </div>
+                                                    <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                        <span>  </span>
+                                                    </div>
+                                                    <div class="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                        <span>  </span>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                            <textarea placeholder="Write your comment if needed"
+                                class="w-full px-4 py-[13px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF] max-h-[80px]"
+                            ></textarea>
+                            
+                            <section class="QR hidden flex flex-col gap-4 mb-4">
+                                <span class="font-normal text-lg text-[#2D2D2D] mb-2"> Deposit info: </span>
+                                <section class="flex flex-col"> 
+                                    <h2 class="text-2xl text-[#2D2D2D] font-semibold"> CHF: </h2>
+                                    <section class="flex gap-3">
+                                        <span class="text-lg text-[#6A6A6A]"> 1KeCsdxUw7sUymFtcNCwf1dpAVeJtymvf8 </span>
+                                        
+                                        <button class="cursor-pointer">
+                                            <img src="/assets/images/icons/create-request/Copy.svg" alt="copy">
+                                        </button>
+                                    </section>
+                                    <img class="m-auto" src="/assets/images/icons/create-request/QR.svg" alr="QR" width="170">
+                                </section>
+                            </section>
+                        </section>
+
+                        <section class="flex flex-col gap-x-2 mb-6">
+                            <span class="text-[16px] text-[#2D2D2D] mb-2"> 2FA code here </span>
+
+                            <section class="flex gap-2">
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                                <input placeholder="-"
+                                    class="w-[40px] h-[40px] text-center text-[18px] border border-[#DDDDDD] rounded-[8px] outline-[#0066FF]"
+                                    maxlength="1"
+                                />
+                            </section>
+                        </section>
+            
+                        <button type="submit" class="w-full bg-[#DDDDDD] text-[#999999] py-3 rounded-[8px] font-medium text-[16px]">
+                            Submit transaction
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script src="/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dailypaymarket - View your accounts and balances in different currencies, as well as your transaction history.">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/icons/favicon/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/images/icons/favicon/apple-touch-icon.png">
+
+    <!-- Social meta -->
+    <meta property="og:title" content="Dailypaymarket | Balance">
+    <meta property="og:description"
+        content="View your accounts and balances in different currencies, as well as your transaction history.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailypaymarket.com/balance">
+    <meta property="og:image" content="">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="">
+    <meta name="twitter:creator" content="">
+    <meta name="twitter:title" content="Dailypaymarket | Balance">
+    <meta name="twitter:description"
+        content="View your accounts and balances in different currencies, as well as your transaction history.">
+    <meta name="twitter:image" content="">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/css/settings/font.css" as="style">
+    <link rel="stylesheet" href="/css/settings/font.css">
+    <link rel="preload" href="/assets/images/icons/logo.svg" as="image">
+    <link rel="preload" href="/assets/fonts/line_awesome/line-awesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    
+    <link href="/css/settings/tailwind/output-tailwind.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+    <!-- Critical CSS -->
+    <style>
+        :root {
+            --primary-color: #0066FF;
+            --success-color: #09B96D;
+            --danger-color: #FE4A23;
+            --text-primary: #3A3959;
+            --text-secondary: #6A6A6A;
+            --bg-gray: #F5F7FB;
+            --border-gray: #F5F7FB;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f3f3f3;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .balance-card {
+            display: flex;
+            flex-direction: column;
+            color: var(--text-secondary);
+            gap: 1rem;
+            border: 3px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border: 2px solid #73ABFF;
+            }
+        }
+
+        .balance-card--highlight {
+            background: var(--primary-color);
+
+            * {
+                color: white;
+            }
+        }
+
+        .balance-card__header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .balance-card__value {
+            color: var(--text-primary);
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .balance-card--highlight .balance-card__value {
+            color: white;
+        }
+
+
+        .balance-card__status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .change-badge--negative {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 4px 6px;
+            border-radius: 16px;
+            background-color: #FE4A23;
+            color: white;
+        }
+
+        .change-badge--positive {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 4px 6px;
+            border-radius: 16px;
+            background-color: #09B96D;
+            color: white;
+        }
+
+        .status-indicator--success {
+            background-color: var(--success-color);
+        }
+
+        .status-indicator--danger {
+            background-color: var(--danger-color);
+        }
+
+        @media (min-width: 1024px) {
+            .app-container {
+                display: grid;
+                grid-template-columns: auto 1fr;
+            }
+        }
+    </style>
+    <title> Dailypaymarket | Balance </title>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- mobile header -->
+        <header class="flex lg:hidden justify-between items-center p-5">
+    <img src="/assets/images/icons/logo.svg" alt="Dailypaymarket" width="200" height="40" loading="lazy">
+    <button id="openMenuButton" class="block lg:hidden text-2xl rounded-md transition-colors cursor-pointer p-2">
+        <i class="las la-bars"></i>
+    </button>
+</header>
+
+        <!-- sidebar -->
+        <div id="navigationMenu" class="relative">
+    <aside id="navigationMenu" class="wrapper-sidebar active w-fit h-screen hidden lg:flex flex-col gap-4 justify-between bg-white text-lg scrollbar-hidden pb-3 transition-all duration-300 ease-out">
+    <section class="flex justify-center items-center relative h-20 px-6">
+        <a href="/html/balance.html" class="absolute top-6">
+            <img id="logo" src="/assets/images/icons/logo.svg" alt="Dailypaymarket" class="logo-full w-[200px] transition-opacity duration-200" width="250">
+        </a> 
+        <img id="logo_icon" src="/assets/images/icons/logo_icon.svg" alt="Dailypaymarket" class="logo-icon w-10 transition-opacity duration-200" width="40">
+        <button id="closeMenuButton" class="cursor-pointer absolute right-6 lg:hidden text-2xl text-gray-500 hover:text-gray-700">
+            <i class="las la-times"></i>
+        </button>
+    </section>
+    
+    <nav class="group flex flex-col gap-1 flex-grow pl-6">
+        <a href="/html/balance.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/home.svg" alt="Dashboard" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Dashboard </span>
+        </a>
+        <a href="/html/history.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/history.svg" alt="History" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> History </span>
+        </a>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer active-menu-item"
+            data-toggle-section="add" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/add.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Add </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="add" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/crypto_add_pay-to-card.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Add Crypto </a>
+                <a href="/html/add_bank-transfer-deposits.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Add Fiat </a>
+            </section>
+        </section>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="transfer" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/transfer.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Transfer </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="transfer" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/transfer__to-bank-from-IBAN.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Bank (from IBAN) </a>
+                <a href="/html/transfer__to-bank-from-wallet.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Bank (from Wallet) </a>
+                <a href="/html/transfer__to-card.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Card </a>
+                <a href="/html/transfer__to-daily-market-user.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> To Daily Market User </a>
+                <a href="/html/transfer__between-personal-accounts.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Between Personal Accounts </a>
+                <a href="/html/transfer__between-parther-accounts.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Between Partner Accounts </a>
+            </section>
+        </section>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item selection-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="convert" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/convert.svg" alt="Add" width="24" height="24" class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Convert </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="convert" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/convert__instant.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Instant </a>
+                <a href="/html/convert__auto-convert.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200"> Auto Convert </a>
+            </section>
+        </section>
+        <a href="/html/wallets.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/save-wallets.svg" alt="Wallets" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Wallets </span>
+        </a>
+        <a href="/html/referrals.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/referrals.svg" alt="Referrals" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Referrals </span>
+        </a>
+        <section class="-ml-6">
+            <div class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-gray-50 cursor-pointer"
+            data-toggle-section="corporate" onclick="toggleMenuSection(this)">
+                <img src="/assets/images/icons/menu-icons/convert.svg" alt="Add" width="24" height="24" 
+                    class="transition-transform duration-200 ml-6">
+                <span class="sidebar-text transition-opacity duration-200 delay-100"> Corporate </span>
+                <i class="las la-angle-down absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+            </div>
+            <section id="corporate" class="hidden flex flex-col justify-center gap-1 ml-12">
+                <a href="/html/corporate__tokens-api.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200">API</a>
+                <a href="/html/corporate__payment-links.html" class="p-2 rounded-lg hover:text-[#0066FF] transition-colors duration-200">Payment Links</a>
+            </section>
+        </section>
+        <a href="/html/pay-in-store.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/pay-in-store.svg" alt="Pay in Store" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Pay in Store </span>
+        </a>
+        <a href="/html/cards.html" class="sidebar-nav-item flex items-center gap-3 p-3 rounded-lg relative transition-all duration-200 hover:bg-gray-50 -ml-6">
+            <img src="/assets/images/icons/menu-icons/cards.svg" alt="Cards" width="24" height="24" class="transition-transform duration-200 ml-6">
+            <span class="sidebar-text transition-opacity duration-200 delay-100"> Cards </span>
+        </a>
+    </nav>
+
+    <section class="user-profile relative">
+        <button class="w-full flex flex-row items-center gap-3 rounded-lg p-3 hover:bg-gray-50 transition-colors duration-200 cursor-pointer">
+            <picture class="w-[48px] min-w-[48px] h-[48px] flex items-center rounded-full overflow-hidden">
+                <img class="object-cover" src="/assets/images/icons/User.svg" alt="user profile">
+            </picture>
+            <section class="sidebar-text flex flex-col items-start overflow-hidden">
+                <h3 class="text-[#2D2D2D] font-semibold text-lg truncate"> William Bush </h3>
+                <p class="text-sm text-gray-500 truncate"> warojaleutra-4753@yopmail.com </p>
+            </section>
+        </button>
+        <nav class="user-profile__list absolute bottom-3 md:left-22 lg:left-18 z-20 flex flex-col gap-4 opacity-0 pointer-events-none shadow-md rounded-lg p-4 transition-opacity bg-white">
+            <section class="w-full flex flex-row gap-3 rounded-lg p-3">
+                <picture class="w-[48px] min-w-[48px] h-[48px] flex items-center rounded-full overflow-hidden">
+                    <img class="object-cover" src="/assets/images/icons/User.svg" alt="user profile">
+                </picture>
+                <section class="sidebar-text overflow-hidden">
+                    <h3 class="text-[#2D2D2D] font-semibold text-lg truncate"> William Bush </h3>
+                    <p class="text-sm text-gray-500 truncate"> warojaleutra-4753@yopmail.com </p>
+                </section>
+            </section>
+            <hr class="border-[#F5F7FB]">
+            <a href="/html/settings.html" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/settings.svg" alt="settings">
+                Settings
+            </a>
+            <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/link-sumsub.svg" alt="settings">
+                Link Sumsub
+            </a>
+            <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#F5F7FB] hover:text-[#0066FF] transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/delete.svg" alt="settings">
+                Delete account
+            </a>
+            <hr class="border-[#F5F7FB]"> 
+            <a href="#" class="log-out flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-[#FFE2DC] hover:text-red-500 transition-colors duration-150"> 
+                <img src="/assets/images/icons/menu-icons/log-out.svg" alt="settings">
+                Log Out
+            </a>
+        </nav>
+    </section>
+</aside>
+</div>
+        
+        <!-- Main content -->
+        <div class="main-content flex flex-col">
+            <main class="flex-1 p-4 lg:p-8">
+                <header class="mb-8">
+                    <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <section class="flex flex-col gap-4">
+                            <h1 class="text-3xl text-[#2D2D2D] font-semibold"> Balance </h1>
+                            <p class="text-base text-[#8C8C8C]"> Here you can see your accounts and balances in
+                                different currencies, as well as your transaction history. </p>
+                        </section>
+                        <button
+                            class="min-w-[48px] h-[48px] absolute top-0 right-0 px-4 py-3 md:px-6 bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            <span class="hidden md:inline"> New transaction <i class="las la-plus"></i> </span>
+                            <span class="md:hidden"> + </span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="lg:h-[100vh] lg:overflow-hidden">
+                    <div class="h-full overflow-auto scrollbar-hidden">
+                        <!-- Fiat section -->
+                        <div class="grid grid-rows-[auto_1fr] bg-white rounded-xl shadow-sm mb-8">
+                            <header class="flex items-center justify-between p-5 border-b border-gray-100">
+                                <h2 class="text-[#2D2D2D] text-2xl font-medium"> Fiat <span
+                                        class="text-2xl font-medium text-[#DDDDDD]"> (8) </span> </h2>
+                                <button
+                                    class="show-button p-2 rounded-full hover:bg-gray-50 transition-colors cursor-pointer"
+                                    data-toggle-section="fiat-section" onclick="toggleSection(this)">
+                                    <i class="las la-angle-up"></i>
+                                </button>
+                            </header>
+
+                            <section id="fiat-section" class="balance-grid balance-section">
+                                <!-- CHF -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/CHF.svg" alt="CHF"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="1000"> 1000 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> CHF </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- EUR -->
+                                <article class="balance-card balance-card--highlight group">
+                                    <header class="balance-card__header relative">
+                                        <div class="change-badge--negative">
+                                            <span class="text-sm font-medium"> -31,75% </span>
+                                        </div>
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/EUR.svg" alt="EUR"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="1000"> 1000 </data>
+                                        <h3 class="text-base font-medium"> EUR </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="1000"> 1000 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status">
+                                                <span class="status-indicator status-indicator--success"></span>
+                                                Processing (Price Locked)
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- CZK -->
+                                <article class="balance-card balance-card--highlight group">
+                                    <header class="balance-card__header relative">
+                                        <div class="change-badge--positive">
+                                            <span class="text-sm font-medium"> +80% </span>
+                                        </div>
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/CZK.svg" alt="EUR"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="800"> 800 </data>
+                                        <h3 class="text-base font-medium"> CZK </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="800"> 800 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status">
+                                                <span class="status-indicator status-indicator--success"></span>
+                                                Processing (Price Locked)
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- GBR -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/GBR.svg" alt="GBR"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> GBR </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- KZT -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/KZT.svg" alt="KZT"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> KZT </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- PLN -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/PLN.svg" alt="PLN"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> PLN </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- RUB -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/RUB.svg" alt="RUB"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> RUB </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- TRY -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/countries/TRY.svg" alt="TRY"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> TRY </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+                            </section>
+                        </div>
+
+                        <!-- Crypto section -->
+                        <div class="bg-white rounded-xl shadow-sm">
+                            <header class="flex items-center justify-between p-5 border-b border-gray-100">
+                                <h2 class="text-[#2D2D2D] text-2xl font-medium"> Crypto <span
+                                        class="text-2xl font-medium text-[#DDDDDD]"> (8) </span> </h2>
+                                <button
+                                    class="show-button p-2 rounded-full hover:bg-gray-50 transition-colors cursor-pointer"
+                                    data-toggle-section="crypto-section" onclick="toggleSection(this)">
+                                    <i class="las la-angle-up"></i>
+                                </button>
+                            </header>
+
+                            <section id="crypto-section" class="balance-grid balance-section">
+                                <!-- USD -->
+                                <article class="balance-card balance-card--highlight group">
+                                    <header class="balance-card__header relative">
+                                        <div class="change-badge--positive">
+                                            <span class="text-sm font-medium"> +31,75 </span>
+                                        </div>
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USD.svg" alt="USD"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="100"> 100 </data>
+                                        <h3 class="text-base font-medium"> USD </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="100"> 100 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status">
+                                                <span class="status-indicator status-indicator--success"></span>
+                                                Processing (Price Locked)
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- BCH -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/BCH.svg" alt="BCH"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> BCH </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- BTC -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/BTC.svg" alt="BTC"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> BTC </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- ETH -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/ETH.svg" alt="ETH"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> ETH </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- LTC -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/LTC.svg" alt="LTC"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> LTC </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- TON -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/TON.svg" alt="TON"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> TON </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- TRX -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/TRX.svg" alt="TRX"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> TRX </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+                                <!-- TRX -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/TRX.svg" alt="TRX"
+                                            width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> TRX </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- USDC-ERC20 -->
+                                <article class="balance-card balance-card--highlight group">
+                                    <header class="balance-card__header relative">
+                                        <div class="change-badge--positive">
+                                            <span class="text-sm font-medium"> +3% </span>
+                                        </div>
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USDC-ERC20.svg"
+                                            alt="USDC-ERC20" width="32" height="32">
+                                        <data class="header__balance-card-value" value="300"> 300 </data>
+                                        <h3 class="text-base font-medium"> USDC-ERC20 </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="300"> 300 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status">
+                                                <span class="status-indicator status-indicator--success"></span>
+                                                Processing (Price Locked)
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- USDT-BER20 -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USDT-BER20.svg"
+                                            alt="USDT-BER20" width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> USDT-BER20 </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- USDT-ERC20 -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USDT-ERC20.svg"
+                                            alt="USDT-ERC20" width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> USDT-ERC20 </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- USDT-TON -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USDT-TON.svg"
+                                            alt="USDT-TON" width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> USDT-TON </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+
+                                <!-- USDT-ERC20 -->
+                                <article class="balance-card group">
+                                    <header class="balance-card__header">
+                                        <img class="balance-card_icon"
+                                            src="/assets/images/icons/balance-icons/currency/USDT-ERC20.svg"
+                                            alt="USDT-ERC20" width="32" height="32">
+                                        <data class="header__balance-card-value" value="0.00"> 0.00 </data>
+                                        <h3 class="text-base text-[#6A6A6A]"> USDT-ERC20 </h3>
+                                    </header>
+                                    <data class="balance-card__value" value="0.00"> 0.00 </data>
+                                    <div class="balance-card-container">
+                                        <section class="flex flex-col gap-3">
+                                            <data class="balance-card__status" value="0.00">
+                                                <span class="status-indicator status-indicator--danger"></span>
+                                                0.00 Blocked amount
+                                            </data>
+                                        </section>
+                                        <section class="action-buttons flex justify-evenly hidden">
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-recive.svg"
+                                                        alt="Take off" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Take off </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-send.svg"
+                                                        alt="Replenish" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Replenish </span>
+                                            </section>
+                                            <section class="flex flex-col items-center gap-3">
+                                                <button
+                                                    class="w-[40px] h-[40px] p-1 rounded-xl bg-[#1A76FF] flex items-center justify-center cursor-pointer">
+                                                    <img src="/assets/images/icons/balance-icons/card-buttons/card-transfer.svg"
+                                                        alt="Transfer" class="w-full h-full object-contain p-1">
+                                                </button>
+                                                <span class="text-sm text-[#2D2D2D] font-normal"> Transfer </span>
+                                            </section>
+                                        </section>
+                                    </div>
+                                </article>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="w-full flex flex-col h-auto md:flex-row md:h-[56px] md:justify-between p-4 gap-2 md:gap-0 bg-white border-t border-gray-100">
+    <section class="text-center text-sm text-gray-700 flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Terms of service </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Privacy policy </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> Contact us </a>
+        <span class="hidden md:inline text-gray-300">|</span>
+        <a class="text-gray-500 hover:text-gray-700 transition-colors" href="#"> ALM & KYC Policy </a>
+    </section>
+    <span class="text-center text-gray-500 text-sm"> © 2024 dailymarketpay.com. All rights reserved. </span>
+</footer>
+        </div>
+    </div>
+
+    <!-- Модальное окно удаления профиля -->
+    <div id="createRequestModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-[#2D2D2DBF]"></div>
+        <div class="relative bg-white rounded-[16px] w-full max-w-[336px] md:max-w-md px-4 md:px-6 py-6 md:py-8">
+            <div class="mb-8 flex items-center justify-between">
+                <h2 class="text-[24px] md:text-[32px] text-[#2D2D2D] font-semibold">Delete profile</h2>
+                <button id="closeModalButton">
+                    <img src="/assets/images/icons/create-request/Close.svg" alt="Close modal" />
+                </button>
+            </div>
+
+            <p class="mb-6 text-[16px]">
+                Your data will be held securely for 3 months before it is deleted. You can recover your account by
+                contacting [support] anytime during this period.
+            </p>
+
+            <button type="submit"
+                class="w-full bg-[#0066FF] hover:bg-[#005CE6] text-white py-3 rounded-[8px] font-medium text-[16px]">
+                Delete
+            </button>
+        </div>
+    </div>
+    <script src="/script.js" defer></script>
+</body>
+
+</html>
